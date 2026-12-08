@@ -1,8 +1,3 @@
-import {
-  getAncestorIds,
-  getDirectDependencyIds,
-  indexNodesById,
-} from "../../graph/traversal";
 import { getConfigurableFields } from "../fieldUtils";
 import type { PrefillProvider } from "../types";
 
@@ -10,34 +5,29 @@ import type { PrefillProvider } from "../types";
 export const FORM_FIELD_PROVIDER_ID = "form_field";
 
 /**
- * Offers the fields of every upstream form as prefill sources — one group per
- * ancestor. This single provider covers both requirement 1 (direct
- * dependencies) and requirement 2 (transitive dependencies): "transitive" is
- * just an ancestor that is not a direct prerequisite. The relationship is
- * surfaced as a `badge` so the UI can distinguish them.
+ * Offers the fields of every upstream form as prefill sources, one group per
+ * ancestor, badged "direct" or "transitive".
  */
 export const upstreamFormFieldsProvider: PrefillProvider = {
   id: FORM_FIELD_PROVIDER_ID,
   label: "Form fields",
-  getOptionGroups: ({ graph, targetNode, getFormForNode }) => {
-    const directIds = new Set(getDirectDependencyIds(graph, targetNode.id));
-    const nodesById = indexNodesById(graph);
+  getOptionGroups: ({ graph, targetNode }) => {
+    const directIds = new Set(
+      graph.getDirectDependencies(targetNode.id).map((node) => node.id),
+    );
 
-    return getAncestorIds(graph, targetNode.id).flatMap((ancestorId) => {
-      const node = nodesById.get(ancestorId);
-      if (!node) return [];
-
-      const form = getFormForNode(node);
+    return graph.getAllDependencies(targetNode.id).flatMap((node) => {
+      const form = graph.getForm(node.id);
       if (!form) return [];
 
       return [
         {
           id: node.id,
-          label: node.data.name,
-          badge: directIds.has(ancestorId) ? "direct" : "transitive",
+          label: node.name,
+          badge: directIds.has(node.id) ? "direct" : "transitive",
           options: getConfigurableFields(form).map((field) => ({
-            key: `${node.id}:${field.name}`,
-            label: field.name,
+            key: `${node.id}:${field.key}`,
+            label: field.key,
           })),
         },
       ];

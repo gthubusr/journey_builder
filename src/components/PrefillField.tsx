@@ -1,8 +1,8 @@
-import type { ConfigurableField } from "../prefill/fieldUtils";
+import type { FormField } from "@/domain/models/blueprint";
 import type { PrefillSource } from "../prefill/types";
 
 interface PrefillFieldProps {
-  field: ConfigurableField;
+  field: FormField;
   source?: PrefillSource;
   onOpen: () => void;
   onClear: () => void;

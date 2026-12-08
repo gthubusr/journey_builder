@@ -1,17 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { sampleGraph, NODE_IDS } from "@/test/fixtures/blueprintGraph";
-import { createFormResolver } from "../graph/formLookup";
 import { prefillProviders } from "./providers";
 import { upstreamFormFieldsProvider } from "./providers/upstreamFormFields";
 import { globalDataProvider } from "./providers/globalData";
 import type { PrefillProviderContext } from "./types";
 
 function contextForNode(nodeId: string): PrefillProviderContext {
-  const targetNode = sampleGraph.nodes.find((node) => node.id === nodeId)!;
+  const targetNode = sampleGraph.getNode(nodeId)!;
   return {
     graph: sampleGraph,
     targetNode,
-    getFormForNode: createFormResolver(sampleGraph),
   };
 }
 

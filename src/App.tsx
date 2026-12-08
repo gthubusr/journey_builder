@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useBlueprintGraph } from "./api/useBlueprintGraph";
-import { createFormResolver } from "./graph/formLookup";
+import { FormGraph } from "@/domain/graph/FormGraph";
 import { prefillProviders } from "./prefill/providers";
 import { usePrefillMappings } from "./prefill/usePrefillMappings";
 import type { PrefillProviderContext } from "./prefill/types";
@@ -16,10 +16,10 @@ export default function App() {
   const [selectedNodeId, setSelectedNodeId] = useState<string>();
   const [editingFieldId, setEditingFieldId] = useState<string>();
 
-  const graph = state.status === "ready" ? state.graph : undefined;
-  const getFormForNode = useMemo(
-    () => (graph ? createFormResolver(graph) : undefined),
-    [graph],
+  const blueprint = state.status === "ready" ? state.blueprint : undefined;
+  const graph = useMemo(
+    () => (blueprint ? new FormGraph(blueprint) : undefined),
+    [blueprint],
   );
 
   if (state.status === "loading") {
@@ -35,23 +35,21 @@ export default function App() {
     );
   }
 
-  const selectedNode = graph!.nodes.find((node) => node.id === selectedNodeId);
-  const selectedForm = selectedNode ? getFormForNode!(selectedNode) : undefined;
+  const selectedNode = selectedNodeId ? graph!.getNode(selectedNodeId) : undefined;
+  const selectedForm = selectedNode ? graph!.getForm(selectedNode.id) : undefined;
 
   const editingField =
     selectedForm && editingFieldId
-      ? getConfigurableFields(selectedForm).find((f) => f.name === editingFieldId)
+      ? getConfigurableFields(selectedForm).find((f) => f.key === editingFieldId)
       : undefined;
 
   const modalContext: PrefillProviderContext | undefined =
-    selectedNode && getFormForNode
-      ? { graph: graph!, targetNode: selectedNode, getFormForNode }
-      : undefined;
+    selectedNode && graph ? { graph, targetNode: selectedNode } : undefined;
 
   return (
     <main className="app">
       <header className="app__header">
-        <h1>{graph!.name}</h1>
+        <h1>{graph!.blueprint.name}</h1>
       </header>
 
       <div className="app__body">
@@ -86,7 +84,7 @@ export default function App() {
           context={modalContext}
           onClose={() => setEditingFieldId(undefined)}
           onSelect={(source) => {
-            setMapping(selectedNode.id, editingField.name, source);
+            setMapping(selectedNode.id, editingField.key, source);
             setEditingFieldId(undefined);
           }}
         />

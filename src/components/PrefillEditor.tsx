@@ -1,10 +1,10 @@
-import type { FormDefinition, GraphNode } from "../api/types";
+import type { FormDefinition, FormNode } from "@/domain/models/blueprint";
 import { getConfigurableFields } from "../prefill/fieldUtils";
 import type { FieldPrefillMap } from "../prefill/types";
 import { PrefillField } from "./PrefillField";
 
 interface PrefillEditorProps {
-  node: GraphNode;
+  node: FormNode;
   form: FormDefinition;
   fieldMap: FieldPrefillMap;
   onPickField: (fieldId: string) => void;
@@ -22,17 +22,17 @@ export function PrefillEditor({
   const fields = getConfigurableFields(form);
 
   return (
-    <section className="prefill-editor" aria-label={`Prefill for ${node.data.name}`}>
-      <h2 className="prefill-editor__title">{node.data.name}</h2>
+    <section className="prefill-editor" aria-label={`Prefill for ${node.name}`}>
+      <h2 className="prefill-editor__title">{node.name}</h2>
       <p className="prefill-editor__subtitle">Prefill</p>
       <ul className="prefill-editor__fields">
         {fields.map((field) => (
           <PrefillField
-            key={field.name}
+            key={field.key}
             field={field}
-            source={fieldMap[field.name]}
-            onOpen={() => onPickField(field.name)}
-            onClear={() => onClearField(field.name)}
+            source={fieldMap[field.key]}
+            onOpen={() => onPickField(field.key)}
+            onClear={() => onClearField(field.key)}
           />
         ))}
       </ul>

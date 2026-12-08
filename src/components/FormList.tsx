@@ -1,14 +1,14 @@
-import type { GraphNode } from "../api/types";
+import type { FormNode } from "@/domain/models/blueprint";
 
 interface FormListProps {
-  nodes: GraphNode[];
+  nodes: readonly FormNode[];
   selectedNodeId?: string;
   onSelect: (nodeId: string) => void;
 }
 
 /** The list of forms in the blueprint. Clicking one opens its prefill editor. */
 export function FormList({ nodes, selectedNodeId, onSelect }: FormListProps) {
-  const sorted = [...nodes].sort((a, b) => a.data.name.localeCompare(b.data.name));
+  const sorted = [...nodes].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <nav className="form-list" aria-label="Forms">
@@ -25,7 +25,7 @@ export function FormList({ nodes, selectedNodeId, onSelect }: FormListProps) {
               onClick={() => onSelect(node.id)}
               aria-pressed={node.id === selectedNodeId}
             >
-              {node.data.name}
+              {node.name}
             </button>
           </li>
         ))}

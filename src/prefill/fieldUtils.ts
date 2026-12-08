@@ -1,22 +1,10 @@
-import type { FormDefinition } from "../api/types";
-
-export interface ConfigurableField {
-  name: string;
-  title: string;
-  avantosType: string;
-}
+import { AvantosFieldType } from "@/domain/models/fieldTypes";
+import type { FormDefinition, FormField } from "@/domain/models/blueprint";
 
 /** Avantos types that are actions/widgets rather than data we prefill. */
-const NON_DATA_TYPES = new Set(["button"]);
+const NON_DATA_TYPES: ReadonlySet<string> = new Set([AvantosFieldType.Button]);
 
 /** The fields of a form that can be prefilled (or used as a prefill source). */
-export function getConfigurableFields(form: FormDefinition): ConfigurableField[] {
-  const properties = form.field_schema?.properties ?? {};
-  return Object.entries(properties)
-    .filter(([, schema]) => !NON_DATA_TYPES.has(schema.avantos_type))
-    .map(([name, schema]) => ({
-      name,
-      title: schema.title ?? name,
-      avantosType: schema.avantos_type,
-    }));
+export function getConfigurableFields(form: FormDefinition): FormField[] {
+  return form.fields.filter((field) => !NON_DATA_TYPES.has(field.avantosType));
 }

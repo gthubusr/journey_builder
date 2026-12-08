@@ -1,4 +1,5 @@
-import type { BlueprintGraph, FormDefinition, GraphNode } from "../api/types";
+import type { FormGraph } from "@/domain/graph/FormGraph";
+import type { FormNode } from "@/domain/models/blueprint";
 
 /**
  * A single selectable datum offered by a provider, e.g. one field of an
@@ -24,11 +25,9 @@ export interface PrefillOptionGroup {
 
 /** Everything a provider needs to compute its options for a target node. */
 export interface PrefillProviderContext {
-  graph: BlueprintGraph;
+  graph: FormGraph;
   /** The node whose fields are being configured (e.g. Form D). */
-  targetNode: GraphNode;
-  /** Resolve a node to its form definition. */
-  getFormForNode: (node: GraphNode) => FormDefinition | undefined;
+  targetNode: FormNode;
 }
 
 /**

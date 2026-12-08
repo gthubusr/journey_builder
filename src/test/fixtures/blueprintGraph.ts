@@ -1,14 +1,18 @@
-import type { BlueprintGraph } from "@/api/types";
+import { blueprintGraphDtoSchema } from "@/api/dto/blueprintGraph.dto";
+import { toBlueprint } from "@/api/mappers/blueprintMapper";
+import { FormGraph } from "@/domain/graph/FormGraph";
 import graphJson from "../../../mock-server/graph.json";
 
 /**
- * The exact payload the mock server returns, so tests cannot drift from the
- * real data (the starter's hand-written copy had already lost a field).
+ * The exact payload the mock server returns, run through the same
+ * validation + mapping as the app, so tests cannot drift from real data.
  */
-export const sampleGraph = graphJson as BlueprintGraph;
+export const sampleGraphJson: unknown = graphJson;
+export const sampleBlueprint = toBlueprint(blueprintGraphDtoSchema.parse(graphJson));
+export const sampleGraph = new FormGraph(sampleBlueprint);
 
 function nodeIdByName(name: string): string {
-  const node = sampleGraph.nodes.find((candidate) => candidate.data.name === name);
+  const node = sampleBlueprint.nodes.find((candidate) => candidate.name === name);
   if (!node) throw new Error(`Fixture has no node named "${name}"`);
   return node.id;
 }
