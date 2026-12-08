@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Avantos Journey Builder challenge: render a form DAG and configure prefill mappings from pluggable data sources.",
   "scripts": {
+    "dev:all": "concurrently --kill-others-on-fail --names server,app --prefix-colors blue,green \"npm:server\" \"npm:dev\"",
+    "server": "node mock-server/index.js",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -29,6 +31,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
