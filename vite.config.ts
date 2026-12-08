@@ -13,6 +13,9 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",
+    // Tests always run with the default data sources, whatever a developer
+    // has in their local .env (an empty value means "use the defaults").
+    env: { VITE_PREFILL_DATA_SOURCES: "" },
     css: false,
   },
 });
