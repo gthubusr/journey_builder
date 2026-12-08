@@ -1,11 +1,11 @@
 import { useCallback, useState } from "react";
-import type { FieldPrefillMap, PrefillSource } from "./types";
+import type { FieldMappings, PrefillSource } from "@/features/prefill/types";
 
 /** nodeId -> (targetFieldId -> chosen source). */
-type AllMappings = Record<string, FieldPrefillMap>;
+type AllMappings = Record<string, FieldMappings>;
 
 export interface PrefillMappingsApi {
-  getFieldMap: (nodeId: string) => FieldPrefillMap;
+  getFieldMap: (nodeId: string) => FieldMappings;
   setMapping: (nodeId: string, fieldId: string, source: PrefillSource) => void;
   clearMapping: (nodeId: string, fieldId: string) => void;
 }
@@ -19,7 +19,7 @@ export function usePrefillMappings(): PrefillMappingsApi {
   const [mappings, setMappings] = useState<AllMappings>({});
 
   const getFieldMap = useCallback(
-    (nodeId: string): FieldPrefillMap => mappings[nodeId] ?? {},
+    (nodeId: string): FieldMappings => mappings[nodeId] ?? {},
     [mappings],
   );
 

@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
 import { useBlueprintGraph } from "./api/useBlueprintGraph";
 import { FormGraph } from "@/domain/graph/FormGraph";
-import { prefillProviders } from "./prefill/providers";
-import { usePrefillMappings } from "./prefill/usePrefillMappings";
-import type { PrefillProviderContext } from "./prefill/types";
+import { getEnabledDataSources } from "@/features/prefill/dataSources/config";
+import { usePrefillMappings } from "@/features/prefill/state/usePrefillMappings";
 import { FormList } from "./components/FormList";
 import { PrefillEditor } from "./components/PrefillEditor";
 import { PrefillModal } from "./components/PrefillModal";
-import { getConfigurableFields } from "./prefill/fieldUtils";
+import { getPrefillableFields } from "@/features/prefill/utils/prefillableFields";
+
+const dataSources = getEnabledDataSources();
 
 export default function App() {
   const state = useBlueprintGraph();
@@ -40,11 +41,8 @@ export default function App() {
 
   const editingField =
     selectedForm && editingFieldId
-      ? getConfigurableFields(selectedForm).find((f) => f.key === editingFieldId)
+      ? getPrefillableFields(selectedForm).find((f) => f.key === editingFieldId)
       : undefined;
-
-  const modalContext: PrefillProviderContext | undefined =
-    selectedNode && graph ? { graph, targetNode: selectedNode } : undefined;
 
   return (
     <main className="app">
@@ -77,11 +75,12 @@ export default function App() {
         </div>
       </div>
 
-      {selectedNode && editingField && modalContext && (
+      {graph && selectedNode && editingField && (
         <PrefillModal
           fieldTitle={editingField.title}
-          providers={prefillProviders}
-          context={modalContext}
+          sources={dataSources}
+          graph={graph}
+          targetNode={selectedNode}
           onClose={() => setEditingFieldId(undefined)}
           onSelect={(source) => {
             setMapping(selectedNode.id, editingField.key, source);

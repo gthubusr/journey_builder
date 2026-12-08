@@ -1,11 +1,11 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { usePrefillMappings } from "./usePrefillMappings";
-import type { PrefillSource } from "./types";
+import { usePrefillMappings } from "@/features/prefill/state/usePrefillMappings";
+import type { PrefillSource } from "@/features/prefill/types";
 
 const source: PrefillSource = {
-  providerId: "form_field",
-  optionKey: "node-1:email",
+  sourceId: "direct-dependencies",
+  optionKey: "node-1.email",
   label: "Form A.email",
 };
 

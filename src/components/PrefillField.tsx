@@ -1,5 +1,5 @@
 import type { FormField } from "@/domain/models/blueprint";
-import type { PrefillSource } from "../prefill/types";
+import type { PrefillSource } from "@/features/prefill/types";
 
 interface PrefillFieldProps {
   field: FormField;

@@ -12,6 +12,17 @@ const envSchema = z.object({
   VITE_TENANT_ID: z.string().min(1).default("1"),
   VITE_BLUEPRINT_ID: z.string().min(1).default("bp_01jk766tckfwx84xjcxazggzyc"),
   VITE_API_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
+  /** Comma-separated data source ids, e.g. "direct-dependencies,global-data". */
+  VITE_PREFILL_DATA_SOURCES: z
+    .string()
+    .optional()
+    .transform((value) => {
+      const ids = value
+        ?.split(",")
+        .map((id) => id.trim())
+        .filter(Boolean);
+      return ids?.length ? ids : undefined;
+    }),
 });
 
 export interface AppEnv {
@@ -19,6 +30,8 @@ export interface AppEnv {
   tenantId: string;
   blueprintId: string;
   apiTimeoutMs: number;
+  /** Active prefill data sources; undefined means "use the defaults". */
+  prefillDataSourceIds?: string[];
 }
 
 export function parseEnv(source: Record<string, unknown>): AppEnv {
@@ -34,6 +47,7 @@ export function parseEnv(source: Record<string, unknown>): AppEnv {
     tenantId: parsed.VITE_TENANT_ID,
     blueprintId: parsed.VITE_BLUEPRINT_ID,
     apiTimeoutMs: parsed.VITE_API_TIMEOUT_MS,
+    prefillDataSourceIds: parsed.VITE_PREFILL_DATA_SOURCES,
   };
 }
 

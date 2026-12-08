@@ -1,12 +1,12 @@
 import type { FormDefinition, FormNode } from "@/domain/models/blueprint";
-import { getConfigurableFields } from "../prefill/fieldUtils";
-import type { FieldPrefillMap } from "../prefill/types";
+import { getPrefillableFields } from "@/features/prefill/utils/prefillableFields";
+import type { FieldMappings } from "@/features/prefill/types";
 import { PrefillField } from "./PrefillField";
 
 interface PrefillEditorProps {
   node: FormNode;
   form: FormDefinition;
-  fieldMap: FieldPrefillMap;
+  fieldMap: FieldMappings;
   onPickField: (fieldId: string) => void;
   onClearField: (fieldId: string) => void;
 }
@@ -19,7 +19,7 @@ export function PrefillEditor({
   onPickField,
   onClearField,
 }: PrefillEditorProps) {
-  const fields = getConfigurableFields(form);
+  const fields = getPrefillableFields(form);
 
   return (
     <section className="prefill-editor" aria-label={`Prefill for ${node.name}`}>

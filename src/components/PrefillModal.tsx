@@ -1,58 +1,43 @@
 import { useMemo, useState } from "react";
+import type { FormGraph } from "@/domain/graph/FormGraph";
+import type { FormNode } from "@/domain/models/blueprint";
+import { usePrefillOptions } from "@/features/prefill/hooks/usePrefillOptions";
 import type {
-  PrefillProvider,
-  PrefillProviderContext,
+  DataSource,
+  PrefillOption,
   PrefillSource,
-} from "../prefill/types";
+  ResolvedOptionGroup,
+} from "@/features/prefill/types";
 
 interface PrefillModalProps {
   /** Display name of the field being configured (e.g. "Email"). */
   fieldTitle: string;
-  providers: PrefillProvider[];
-  context: PrefillProviderContext;
+  sources: readonly DataSource[];
+  graph: FormGraph;
+  targetNode: FormNode;
   onSelect: (source: PrefillSource) => void;
   onClose: () => void;
 }
 
-/** A flattened, provider-tagged option group ready to render. */
-interface RenderableGroup {
-  providerId: string;
-  groupId: string;
-  label: string;
-  badge?: string;
-  options: { key: string; label: string }[];
-}
-
 /**
  * Modal for choosing a prefill source for a single field. Aggregates option
- * groups from EVERY registered provider, so new data sources appear here
- * automatically.
+ * groups from every active data source.
  */
 export function PrefillModal({
   fieldTitle,
-  providers,
-  context,
+  sources,
+  graph,
+  targetNode,
   onSelect,
   onClose,
 }: PrefillModalProps) {
   const [query, setQuery] = useState("");
-
-  const groups = useMemo<RenderableGroup[]>(
-    () =>
-      providers.flatMap((provider) =>
-        provider.getOptionGroups(context).map((group) => ({
-          providerId: provider.id,
-          groupId: group.id,
-          label: group.label,
-          badge: group.badge,
-          options: group.options,
-        })),
-      ),
-    [providers, context],
-  );
+  const { state } = usePrefillOptions(sources, graph, targetNode);
 
   const filtered = useMemo(() => {
+    if (state.status !== "success") return [];
     const needle = query.trim().toLowerCase();
+    const groups = state.data.groups;
     if (!needle) return groups;
     return groups
       .map((group) => ({
@@ -64,11 +49,11 @@ export function PrefillModal({
         ),
       }))
       .filter((group) => group.options.length > 0);
-  }, [groups, query]);
+  }, [state, query]);
 
-  function handleSelect(group: RenderableGroup, option: { key: string; label: string }) {
+  function handleSelect(group: ResolvedOptionGroup, option: PrefillOption) {
     onSelect({
-      providerId: group.providerId,
+      sourceId: group.sourceId,
       optionKey: option.key,
       label: `${group.label}.${option.label}`,
     });
@@ -105,14 +90,15 @@ export function PrefillModal({
         />
 
         <div className="modal__groups">
-          {filtered.length === 0 && (
+          {state.status === "loading" && <p className="modal__empty">Loading…</p>}
+          {state.status === "error" && (
+            <p className="modal__empty">Could not load data elements.</p>
+          )}
+          {state.status === "success" && filtered.length === 0 && (
             <p className="modal__empty">No matching data elements.</p>
           )}
           {filtered.map((group) => (
-            <fieldset
-              key={`${group.providerId}:${group.groupId}`}
-              className="modal__group"
-            >
+            <fieldset key={`${group.sourceId}:${group.id}`} className="modal__group">
               <legend className="modal__group-label">
                 {group.label}
                 {group.badge && <span className="modal__badge">{group.badge}</span>}
