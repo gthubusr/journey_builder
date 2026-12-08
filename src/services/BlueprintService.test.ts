@@ -42,8 +42,8 @@ describe("BlueprintService.getBlueprint", () => {
       "Dynamic Checkbox Group",
     );
     expect(fields.find((f) => f.key === "email")).toMatchObject({
+      avantosType: "short-text",
       dataType: "string",
-      format: "email",
       required: true,
     });
   });

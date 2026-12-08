@@ -44,7 +44,6 @@ function toFormDefinition(dto: FormDto): FormDefinition {
       title: property.title ?? uiLabels.get(key) ?? key,
       avantosType: property.avantos_type,
       dataType: property.type,
-      format: property.format,
       required: required.has(key),
     }),
   );

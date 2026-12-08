@@ -61,6 +61,13 @@ button.main:hover {
   font-weight: 600;
 }
 
+.fieldMeta {
+  margin-left: var(--space-2);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
 .value {
   font-size: 13px;
   color: var(--color-accent);

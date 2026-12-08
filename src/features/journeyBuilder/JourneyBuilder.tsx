@@ -18,8 +18,7 @@ export function JourneyBuilder({ blueprint }: JourneyBuilderProps) {
   const initialMappings = useMemo(() => mappingsFromGraph(graph), [graph]);
 
   return (
-    // `key` resets the prefill state if a different blueprint is loaded.
-    <PrefillMappingsProvider key={blueprint.id} initialMappings={initialMappings}>
+    <PrefillMappingsProvider initialMappings={initialMappings}>
       <JourneyBuilderWorkspace graph={graph} />
     </PrefillMappingsProvider>
   );

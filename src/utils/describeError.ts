@@ -16,10 +16,11 @@ export function describeError(error: unknown): ErrorDescription {
     return { title: "The server took too long to respond", detail: error.message };
   }
   if (error instanceof NetworkError) {
-    return {
-      title: "Could not reach the server",
-      detail: `${error.message}. Is the mock server running? Start it with "npm run server" (or use "npm run dev:all").`,
-    };
+    // The mock-server hint only makes sense to developers.
+    const hint = import.meta.env.DEV
+      ? ' Is the mock server running? Start it with "npm run server" (or use "npm run dev:all").'
+      : " Please check your connection and try again.";
+    return { title: "Could not reach the server", detail: `${error.message}.${hint}` };
   }
   if (error instanceof HttpError) {
     return {

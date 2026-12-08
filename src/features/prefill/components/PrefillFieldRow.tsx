@@ -17,6 +17,18 @@ interface PrefillFieldRowProps {
  * - configured: "email: Form A.email" plus an X button that clears it
  * - empty: the whole row is a button that opens the picker
  */
+function FieldName({ field }: { field: FormField }) {
+  return (
+    <span className={styles.fieldName}>
+      {field.key}
+      <span className={styles.fieldMeta}>
+        {field.title}
+        {field.required && " · required"}
+      </span>
+    </span>
+  );
+}
+
 export function PrefillFieldRow({
   field,
   source,
@@ -27,7 +39,7 @@ export function PrefillFieldRow({
     return (
       <li className={`${styles.row} ${styles.configured}`}>
         <div className={styles.main}>
-          <span className={styles.fieldName}>{field.key}</span>
+          <FieldName field={field} />
           <span className={styles.value}>{source.label}</span>
         </div>
         <button
@@ -45,7 +57,7 @@ export function PrefillFieldRow({
   return (
     <li className={styles.row}>
       <button type="button" className={styles.main} onClick={onEdit}>
-        <span className={styles.fieldName}>{field.key}</span>
+        <FieldName field={field} />
         <span className={styles.placeholder}>No prefill. Click to choose a source</span>
       </button>
     </li>

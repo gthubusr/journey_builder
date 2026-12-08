@@ -12,7 +12,6 @@ const fieldSchemaPropertyDto = z.object({
   avantos_type: z.string(),
   type: z.string(),
   title: z.string().optional(),
-  format: z.string().optional(),
 });
 
 const uiSchemaElementDto = z.object({

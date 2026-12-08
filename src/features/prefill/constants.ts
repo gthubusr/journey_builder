@@ -6,7 +6,6 @@ export const DataSourceId = {
   TransitiveDependencies: "transitive-dependencies",
   GlobalData: "global-data",
 } as const;
-export type BuiltInDataSourceId = ValueOf<typeof DataSourceId>;
 
 /** How an upstream form relates to the form being configured. */
 export const DependencyKind = {

@@ -85,8 +85,8 @@ VITE_PREFILL_DATA_SOURCES=direct-dependencies                      # direct pare
 VITE_PREFILL_DATA_SOURCES=global-data,transitive-dependencies      # any subset, any order
 ```
 
-An invalid value (bad URL, unknown data source id) stops the app at startup
-with a message saying exactly what is wrong.
+An invalid value (bad URL, unknown or repeated data source id) stops the app
+at startup and shows a message on screen saying exactly what is wrong.
 
 ---
 
@@ -121,18 +121,24 @@ are transitive. Form A is reachable through two paths but is listed once.
 
 ### Layers
 
-Each layer depends only on the layers below it.
+Arrows point from a layer to the layers it uses. Nothing points upward, so lower layers never import React or the UI.
 
 ```mermaid
 flowchart TB
   UI["UI components<br/>features/*/components, components/ui"]
   State["State<br/>PrefillMappingsProvider (useReducer + Context)<br/>DataSourcesContext, useAsync"]
-  Domain["Domain<br/>FormGraph, data sources, registry"]
+  Sources["Prefill data sources<br/>DataSource implementations, registry, config"]
   Services["Services<br/>BlueprintService, GlobalDataService"]
+  Domain["Domain<br/>models, FormGraph"]
   Api["API boundary<br/>Zod DTO schema + mapper"]
   Http["HttpClient<br/>single gateway for HTTP"]
-  UI --> State --> Domain
-  State --> Services --> Api --> Http
+  UI --> State
+  State --> Sources
+  State --> Services
+  Sources --> Services
+  Sources --> Domain
+  Services --> Api --> Http
+  Services --> Domain
 ```
 
 The data pipeline for the blueprint:
@@ -309,7 +315,7 @@ To test it, render with
 npm run test:run
 ```
 
-41 tests in 9 files, covering each layer once:
+42 tests in 8 files, covering each layer once:
 
 | File                                               | Covers                                                                                              |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -324,7 +330,7 @@ npm run test:run
 
 Tests use the **real `graph.json`** as their fixture, so they can't drift from
 what the server returns. `fetch` and services are injected or stubbed, so no
-test needs a running server.
+test needs a running server. Components are rendered inside `StrictMode`, as in the real app, so effects are exercised the way development runs them (mounted, cleaned up, mounted again).
 
 **What I would add next:** a browser E2E smoke test (Playwright) against
 `dev:all`, accessibility checks (axe), and unit tests for the smaller UI
@@ -377,9 +383,11 @@ git diff starter-baseline..main --stat
 - **Configured fields aren't clickable.** This follows the brief: X clears the
   field, and clicking an empty field opens the picker. To change a mapping,
   clear it and pick again.
-- **Focus after selecting.** Focus returns to the element that opened the
-  modal. After a successful mapping that row is re-rendered, so focus falls
-  back to the page. Moving focus to the new clear button would fix this.
+- **Focus after selecting.** Focus moves into the picker (search box) and
+  returns to the field when the picker is cancelled. After a successful
+  mapping, the button that opened it is replaced by the configured row, so
+  focus falls back to the page. Moving focus to the new clear button would
+  fix this.
 - **Global data is mocked** behind an async service, as the brief allows.
 - **Why a custom `Modal` and not `<dialog>`:** the native dialog would give
   focus trapping for free, but jsdom (the test DOM) does not implement

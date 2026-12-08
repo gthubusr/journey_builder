@@ -4,7 +4,7 @@ import styles from "./FormList.module.css";
 interface FormListItemProps {
   item: FormListItemData;
   selected: boolean;
-  onSelect: (formId: string) => void;
+  onSelect: (nodeId: string) => void;
 }
 
 export function FormListItem({ item, selected, onSelect }: FormListItemProps) {
@@ -12,7 +12,7 @@ export function FormListItem({ item, selected, onSelect }: FormListItemProps) {
     <button
       type="button"
       className={selected ? `${styles.item} ${styles.selected}` : styles.item}
-      aria-pressed={selected}
+      aria-current={selected ? "true" : undefined}
       onClick={() => onSelect(item.id)}
     >
       <span className={styles.name}>{item.name}</span>

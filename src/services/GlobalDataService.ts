@@ -1,9 +1,7 @@
-import type { JsonDataTypeName } from "@/domain/models/fieldTypes";
 import { MOCK_GLOBAL_PROPERTY_GROUPS } from "@/services/mockData/globalProperties";
 
 export interface GlobalProperty {
   key: string;
-  dataType: JsonDataTypeName;
 }
 
 export interface GlobalPropertyGroup {

@@ -17,15 +17,3 @@ export type KnownAvantosFieldType = ValueOf<typeof AvantosFieldType>;
  * (`string & {}` stops TypeScript collapsing the union to plain `string`.)
  */
 export type AvantosFieldTypeName = KnownAvantosFieldType | (string & {});
-
-/** JSON Schema data types (the `type` keyword of a field schema). */
-export const JsonDataType = {
-  String: "string",
-  Number: "number",
-  Integer: "integer",
-  Boolean: "boolean",
-  Array: "array",
-  Object: "object",
-} as const;
-export type KnownJsonDataType = ValueOf<typeof JsonDataType>;
-export type JsonDataTypeName = KnownJsonDataType | (string & {});

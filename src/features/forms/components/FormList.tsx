@@ -5,7 +5,7 @@ import styles from "./FormList.module.css";
 interface FormListProps {
   items: readonly FormListItemData[];
   selectedId?: string;
-  onSelect: (formId: string) => void;
+  onSelect: (nodeId: string) => void;
 }
 
 /** The blueprint's forms. Purely presentational: data in, events out. */

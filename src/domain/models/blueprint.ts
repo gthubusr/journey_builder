@@ -1,4 +1,4 @@
-import type { AvantosFieldTypeName, JsonDataTypeName } from "@/domain/models/fieldTypes";
+import type { AvantosFieldTypeName } from "@/domain/models/fieldTypes";
 
 /**
  * The app's own model of a blueprint. Components and domain logic use these
@@ -12,10 +12,10 @@ export interface FormField {
   key: string;
   /** Human-readable label. */
   title: string;
+  /** Widget type, e.g. "short-text", "checkbox-group", "button". */
   avantosType: AvantosFieldTypeName;
-  dataType: JsonDataTypeName;
-  /** JSON-schema format hint, e.g. "email". */
-  format?: string;
+  /** JSON Schema data type, e.g. "string", "array", "object". */
+  dataType: string;
   required: boolean;
 }
 

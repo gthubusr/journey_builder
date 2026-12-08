@@ -6,20 +6,20 @@ export const MOCK_GLOBAL_PROPERTY_GROUPS: GlobalPropertyGroup[] = [
     id: "action",
     label: "Action Properties",
     properties: [
-      { key: "action_id", dataType: "string" },
-      { key: "action_name", dataType: "string" },
-      { key: "initiated_at", dataType: "string" },
-      { key: "initiator_email", dataType: "string" },
+      { key: "action_id" },
+      { key: "action_name" },
+      { key: "initiated_at" },
+      { key: "initiator_email" },
     ],
   },
   {
     id: "client_organization",
     label: "Client Organization Properties",
     properties: [
-      { key: "organization_id", dataType: "string" },
-      { key: "organization_name", dataType: "string" },
-      { key: "organization_tier", dataType: "string" },
-      { key: "primary_contact_email", dataType: "string" },
+      { key: "organization_id" },
+      { key: "organization_name" },
+      { key: "organization_tier" },
+      { key: "primary_contact_email" },
     ],
   },
 ];
