@@ -49,15 +49,15 @@ npm run dev:all        # mock API on :3000 + app on http://localhost:5173
 fails. The mock server is vendored in [`mock-server/`](mock-server/), so no
 separate clone is needed.
 
-| Command            | What it does                                         |
-| ------------------ | ---------------------------------------------------- |
-| `npm run dev:all`  | Mock server **and** app together                     |
-| `npm run server`   | Mock server only (http://localhost:3000)             |
-| `npm run dev`      | App only (expects the server to be running)          |
-| `npm run test`     | Tests in watch mode                                  |
-| `npm run test:run` | Tests once                                           |
-| `npm run check`    | Lint + format check + typecheck + tests (same as CI) |
-| `npm run build`    | Typecheck and production build                       |
+| Command            | What it does                                                 |
+| ------------------ | ------------------------------------------------------------ |
+| `npm run dev:all`  | Mock server **and** app together                             |
+| `npm run server`   | Mock server only (http://localhost:3000)                     |
+| `npm run dev`      | App only (expects the server to be running)                  |
+| `npm run test`     | Tests in watch mode                                          |
+| `npm run test:run` | Tests once                                                   |
+| `npm run check`    | Lint + format check + typecheck + tests + build (same as CI) |
+| `npm run build`    | Typecheck and production build                               |
 
 If the app cannot reach the server it shows the reason and a **Try again**
 button.
@@ -340,7 +340,7 @@ primitives.
 
 ## Improvements over the starter
 
-The first commit (`starter-baseline` tag) is the starter exactly as provided. See
+The `starter-baseline` tag marks the starter exactly as provided. See
 everything that changed with:
 
 ```bash
@@ -378,8 +378,9 @@ git diff starter-baseline..main --stat
   using `HttpClient.put`.
 - **Type compatibility.** Any field can currently be mapped from any field (for
   example a checkbox group from an email). Filtering options by compatible
-  type would be a small change: pass the target field in `DataSourceContext`
-  and filter in the form dependency source.
+  type would be a small change: pass the target field in `DataSourceContext`,
+  have sources declare a `dataType` on each option, and filter once in
+  `loadOptionGroups` so every source (including future ones) gets it.
 - **Configured fields aren't clickable.** This follows the brief: X clears the
   field, and clicking an empty field opens the picker. To change a mapping,
   clear it and pick again.
