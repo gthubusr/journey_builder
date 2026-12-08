@@ -12,11 +12,7 @@ interface PrefillFieldRowProps {
   onClear: () => void;
 }
 
-/**
- * One field of the prefill panel, in one of two states:
- * - configured: "email: Form A.email" plus an X button that clears it
- * - empty: the whole row is a button that opens the picker
- */
+/** The field key, with its title and "required" as secondary text. */
 function FieldName({ field }: { field: FormField }) {
   return (
     <span className={styles.fieldName}>
@@ -29,6 +25,11 @@ function FieldName({ field }: { field: FormField }) {
   );
 }
 
+/**
+ * One field of the prefill panel, in one of two states:
+ * - configured: "email: Form A.email" plus an X button that clears it
+ * - empty: the whole row is a button that opens the picker
+ */
 export function PrefillFieldRow({
   field,
   source,
