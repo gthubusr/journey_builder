@@ -1,0 +1,29 @@
+.status {
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.detail {
+  margin: 0 0 var(--space-4);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.error .title {
+  color: var(--color-danger);
+}
+
+.retry {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
