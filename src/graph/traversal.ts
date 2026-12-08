@@ -6,10 +6,7 @@ export function indexNodesById(graph: BlueprintGraph): Map<string, GraphNode> {
 }
 
 /** Direct prerequisites (the forms a node depends on immediately). */
-export function getDirectDependencyIds(
-  graph: BlueprintGraph,
-  nodeId: string,
-): string[] {
+export function getDirectDependencyIds(graph: BlueprintGraph, nodeId: string): string[] {
   const node = graph.nodes.find((candidate) => candidate.id === nodeId);
   return node ? [...node.data.prerequisites] : [];
 }
@@ -20,10 +17,7 @@ export function getDirectDependencyIds(
  *
  * For Form D this yields [Form B (direct), Form A (transitive)].
  */
-export function getAncestorIds(
-  graph: BlueprintGraph,
-  nodeId: string,
-): string[] {
+export function getAncestorIds(graph: BlueprintGraph, nodeId: string): string[] {
   const nodesById = indexNodesById(graph);
   const visited = new Set<string>();
   const ordered: string[] = [];

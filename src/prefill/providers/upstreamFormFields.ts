@@ -1,4 +1,8 @@
-import { getAncestorIds, getDirectDependencyIds, indexNodesById } from "../../graph/traversal";
+import {
+  getAncestorIds,
+  getDirectDependencyIds,
+  indexNodesById,
+} from "../../graph/traversal";
 import { getConfigurableFields } from "../fieldUtils";
 import type { PrefillProvider } from "../types";
 

@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
-import type { PrefillProvider, PrefillProviderContext, PrefillSource } from "../prefill/types";
+import type {
+  PrefillProvider,
+  PrefillProviderContext,
+  PrefillSource,
+} from "../prefill/types";
 
 interface PrefillModalProps {
   /** Display name of the field being configured (e.g. "Email"). */
@@ -105,7 +109,10 @@ export function PrefillModal({
             <p className="modal__empty">No matching data elements.</p>
           )}
           {filtered.map((group) => (
-            <fieldset key={`${group.providerId}:${group.groupId}`} className="modal__group">
+            <fieldset
+              key={`${group.providerId}:${group.groupId}`}
+              className="modal__group"
+            >
               <legend className="modal__group-label">
                 {group.label}
                 {group.badge && <span className="modal__badge">{group.badge}</span>}

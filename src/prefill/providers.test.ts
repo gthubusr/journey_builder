@@ -43,9 +43,7 @@ describe("upstreamFormFieldsProvider", () => {
 
 describe("globalDataProvider", () => {
   it("offers global property groups regardless of the target node", () => {
-    const groups = globalDataProvider.getOptionGroups(
-      contextForNode(NODE_IDS.FORM_A),
-    );
+    const groups = globalDataProvider.getOptionGroups(contextForNode(NODE_IDS.FORM_A));
     expect(groups.map((g) => g.label)).toContain("Action Properties");
     expect(groups.flatMap((g) => g.options).length).toBeGreaterThan(0);
   });

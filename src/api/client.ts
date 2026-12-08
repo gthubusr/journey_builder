@@ -2,8 +2,7 @@ import type { BlueprintGraph } from "./types";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
 const TENANT_ID = import.meta.env.VITE_TENANT_ID ?? "1";
-const BLUEPRINT_ID =
-  import.meta.env.VITE_BLUEPRINT_ID ?? "bp_01jk766tckfwx84xjcxazggzyc";
+const BLUEPRINT_ID = import.meta.env.VITE_BLUEPRINT_ID ?? "bp_01jk766tckfwx84xjcxazggzyc";
 
 /** URL for the `action-blueprint-graph-get` endpoint. */
 export function buildGraphUrl(): string {

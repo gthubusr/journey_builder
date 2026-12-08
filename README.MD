@@ -36,14 +36,14 @@ client works against a real backend.
 
 ### Scripts
 
-| Command            | Description                          |
-| ------------------ | ------------------------------------ |
-| `npm run dev`      | Start the dev server                 |
-| `npm run build`    | Type-check and build for production  |
-| `npm run preview`  | Preview the production build         |
-| `npm run typecheck`| Type-check only                      |
-| `npm test`         | Run tests in watch mode              |
-| `npm run test:run` | Run tests once (CI)                  |
+| Command             | Description                         |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Start the dev server                |
+| `npm run build`     | Type-check and build for production |
+| `npm run preview`   | Preview the production build        |
+| `npm run typecheck` | Type-check only                     |
+| `npm test`          | Run tests in watch mode             |
+| `npm run test:run`  | Run tests once (CI)                 |
 
 ---
 
@@ -122,7 +122,7 @@ All active providers live in one array:
 // src/prefill/providers/index.ts
 export const prefillProviders: PrefillProvider[] = [
   upstreamFormFieldsProvider, // direct + transitive form fields
-  globalDataProvider,         // global properties
+  globalDataProvider, // global properties
 ];
 ```
 

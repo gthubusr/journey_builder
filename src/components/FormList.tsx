@@ -8,9 +8,7 @@ interface FormListProps {
 
 /** The list of forms in the blueprint. Clicking one opens its prefill editor. */
 export function FormList({ nodes, selectedNodeId, onSelect }: FormListProps) {
-  const sorted = [...nodes].sort((a, b) =>
-    a.data.name.localeCompare(b.data.name),
-  );
+  const sorted = [...nodes].sort((a, b) => a.data.name.localeCompare(b.data.name));
 
   return (
     <nav className="form-list" aria-label="Forms">
