@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
+import { sampleGraph, NODE_IDS } from "@/test/fixtures/blueprintGraph";
 import { getAncestorIds, getDirectDependencyIds } from "./traversal";
 
 describe("graph traversal", () => {

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { PrefillModal } from "./PrefillModal";
 import { prefillProviders } from "../prefill/providers";
 import { createFormResolver } from "../graph/formLookup";
-import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
+import { sampleGraph, NODE_IDS } from "@/test/fixtures/blueprintGraph";
 import type { PrefillProviderContext } from "../prefill/types";
 
 function context(): PrefillProviderContext {
