@@ -34,7 +34,8 @@ export function OptionGroupSection({
         className={styles.groupToggle}
         aria-expanded={expanded}
         aria-controls={optionsId}
-        onClick={() => setIsExpanded((value) => !value)}
+        // While searching every group is forced open, so toggling is ignored.
+        onClick={() => !forceExpanded && setIsExpanded((value) => !value)}
       >
         <span className={styles.chevron} aria-hidden="true">
           {expanded ? "▾" : "▸"}
@@ -43,22 +44,26 @@ export function OptionGroupSection({
         {group.badge && <Badge>{group.badge}</Badge>}
       </button>
 
-      {expanded && (
-        <ul id={optionsId} className={styles.options} aria-label={group.label}>
-          {group.options.map((option) => (
-            <li key={option.key}>
-              <button
-                type="button"
-                className={styles.option}
-                aria-pressed={isSameOption(selected, group, option)}
-                onClick={() => onPick(group, option)}
-              >
-                {option.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* Kept mounted (hidden when collapsed) so aria-controls always points at it. */}
+      <ul
+        id={optionsId}
+        className={styles.options}
+        aria-label={group.label}
+        hidden={!expanded}
+      >
+        {group.options.map((option) => (
+          <li key={option.key}>
+            <button
+              type="button"
+              className={styles.option}
+              aria-pressed={isSameOption(selected, group, option)}
+              onClick={() => onPick(group, option)}
+            >
+              {option.label}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

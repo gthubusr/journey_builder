@@ -56,13 +56,15 @@ describe("JourneyBuilder", () => {
     expect(screen.getByRole("button", { name: /^email/ })).toBeInTheDocument();
   });
 
-  it("closes the picker on Escape without saving anything", async () => {
+  it("closes the picker on Escape without saving, returning focus to the field", async () => {
     renderWithDataSources(<JourneyBuilder blueprint={sampleBlueprint} />);
     const { user } = await openPickerForFormDEmail();
+    expect(screen.getByRole("searchbox")).toHaveFocus();
 
     await user.keyboard("{Escape}");
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^email/ })).toHaveFocus();
     expect(screen.getByText(/0 of 7 fields configured/)).toBeInTheDocument();
   });
 

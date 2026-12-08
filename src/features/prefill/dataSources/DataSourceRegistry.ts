@@ -18,19 +18,16 @@ export class DataSourceRegistry {
     return this;
   }
 
-  get(id: string): DataSource | undefined {
-    return this.sources.get(id);
-  }
-
-  getAll(): DataSource[] {
-    return [...this.sources.values()];
-  }
-
   /**
-   * The sources for the given ids, in that order. Unknown ids throw, so a
-   * typo in configuration fails at startup instead of silently hiding data.
+   * The sources for the given ids, in that order. Unknown or repeated ids
+   * throw, so a configuration mistake fails at startup instead of silently
+   * hiding (or duplicating) data.
    */
   resolve(ids: readonly string[]): DataSource[] {
+    const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+    if (repeated.length > 0) {
+      throw new Error(`Data source "${repeated[0]}" is listed more than once`);
+    }
     return ids.map((id) => {
       const source = this.sources.get(id);
       if (!source) {

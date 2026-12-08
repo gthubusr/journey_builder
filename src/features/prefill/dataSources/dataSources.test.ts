@@ -74,10 +74,16 @@ describe("DataSourceRegistry", () => {
     ).toEqual([DataSourceId.TransitiveDependencies, DataSourceId.DirectDependencies]);
   });
 
-  it("rejects duplicate registrations and unknown ids", () => {
+  it("rejects duplicate registrations, unknown ids and repeated ids", () => {
     const registry = new DataSourceRegistry().register(directDependencySource);
     expect(() => registry.register(directDependencySource)).toThrow(/already registered/);
     expect(() => registry.resolve(["nope"])).toThrow(/Unknown data source "nope"/);
+    expect(() =>
+      registry.resolve([
+        DataSourceId.DirectDependencies,
+        DataSourceId.DirectDependencies,
+      ]),
+    ).toThrow(/listed more than once/);
   });
 
   it("enables every built-in source by default", () => {

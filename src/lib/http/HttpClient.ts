@@ -1,4 +1,5 @@
 import {
+  ApiError,
   HttpError,
   InvalidResponseError,
   NetworkError,
@@ -84,21 +85,21 @@ export class HttpClient {
     if (body !== undefined) headers["Content-Type"] = "application/json";
 
     try {
-      let response: Response;
-      try {
-        response = await this.fetchFn(url, {
-          method,
-          headers,
-          body: body === undefined ? undefined : JSON.stringify(body),
-          signal: requestSignal.signal,
-        });
-      } catch (cause) {
-        if (requestSignal.didTimeOut()) throw new TimeoutError(url, timeoutMs);
-        // The caller cancelled on purpose: pass the AbortError through untouched.
-        if (options.signal?.aborted) throw cause;
-        throw new NetworkError(url, { cause });
-      }
+      const response = await this.fetchFn(url, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: requestSignal.signal,
+      });
+      // Reading the body is inside the same try: a timeout or dropped
+      // connection while downloading it must be reported the same way.
       return await parseResponse<T>(response, url);
+    } catch (cause) {
+      if (cause instanceof ApiError) throw cause; // already classified
+      if (requestSignal.didTimeOut()) throw new TimeoutError(url, timeoutMs);
+      // The caller cancelled on purpose: pass the AbortError through untouched.
+      if (options.signal?.aborted) throw cause;
+      throw new NetworkError(url, { cause });
     } finally {
       requestSignal.dispose();
     }

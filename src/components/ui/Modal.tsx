@@ -1,4 +1,12 @@
-import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { createPortal } from "react-dom";
 import styles from "./Modal.module.css";
 
@@ -10,6 +18,8 @@ interface ModalProps {
   children: ReactNode;
   /** Action buttons shown at the bottom. */
   footer?: ReactNode;
+  /** Element to focus when the modal opens; defaults to the dialog itself. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
 }
 
 /**
@@ -21,17 +31,31 @@ interface ModalProps {
  * - role="dialog" + aria-modal + aria-labelledby for screen readers.
  * - Escape and backdrop click close it.
  * - Focus moves into the dialog on open and back to the element that
- *   opened it on close.
+ *   opened it on close (if that element still exists).
  */
-export function Modal({ title, description, onClose, children, footer }: ModalProps) {
+export function Modal({
+  title,
+  description,
+  onClose,
+  children,
+  footer,
+  initialFocusRef,
+}: ModalProps) {
   const titleId = useId();
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  // Remember what had focus BEFORE the modal opened (during the first render,
+  // before anything inside the modal can take focus).
+  const [opener] = useState(() =>
+    document.activeElement instanceof HTMLElement ? document.activeElement : null,
+  );
+
   // An "effect event" always sees the latest onClose, so the keydown
   // listener below is added once, not again whenever the parent re-renders.
   const handleEscape = useEffectEvent((event: KeyboardEvent) => {
-    if (event.key === "Escape") onClose();
+    // Ignore Escape while an IME (e.g. Japanese input) is composing text.
+    if (event.key === "Escape" && !event.isComposing) onClose();
   });
 
   useEffect(() => {
@@ -39,14 +63,14 @@ export function Modal({ title, description, onClose, children, footer }: ModalPr
     return () => document.removeEventListener("keydown", handleEscape);
   }, []);
 
+  // Move focus in on open and back out on close. Written so it also works
+  // when StrictMode runs it twice in development (open, close, open).
   useEffect(() => {
-    const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const dialog = dialogRef.current;
-    // Respect a child's autoFocus; otherwise focus the dialog itself.
-    if (dialog && !dialog.contains(document.activeElement)) dialog.focus();
-    return () => previouslyFocused?.focus();
-  }, []);
+    (initialFocusRef?.current ?? dialogRef.current)?.focus();
+    return () => {
+      if (opener?.isConnected) opener.focus();
+    };
+  }, [initialFocusRef, opener]);
 
   return createPortal(
     <div

@@ -93,6 +93,24 @@ describe("HttpClient", () => {
     );
   });
 
+  it("reports a timeout while the body is still downloading as TimeoutError", async () => {
+    // Headers arrive at once, but the body never finishes until aborted.
+    const stallingBodyFetch: typeof fetch = async (_input, init) =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            init?.signal?.addEventListener("abort", () =>
+              controller.error(new DOMException("aborted", "AbortError")),
+            );
+          },
+        }),
+      );
+
+    await expect(
+      createClient(stallingBodyFetch, 10).get("/slow-body"),
+    ).rejects.toBeInstanceOf(TimeoutError);
+  });
+
   it("passes a caller's cancellation through as an AbortError, not a failure", async () => {
     const controller = new AbortController();
     const request = createClient(hangingFetch).get("/slow", {

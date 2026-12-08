@@ -1,8 +1,11 @@
-import type { InputHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import styles from "./SearchInput.module.css";
 
+// ComponentProps<"input"> includes `ref`: in React 19 a function component
+// receives ref as a normal prop (no forwardRef needed), and it is passed on
+// to the <input> through {...rest}.
 interface SearchInputProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentProps<"input">,
   "onChange" | "value" | "type"
 > {
   value: string;

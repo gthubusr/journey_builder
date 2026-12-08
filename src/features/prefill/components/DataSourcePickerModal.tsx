@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -44,6 +44,7 @@ export function DataSourcePickerModal({
 }: DataSourcePickerModalProps) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<PrefillSource>();
+  const searchRef = useRef<HTMLInputElement>(null);
   const { state, retry } = usePrefillOptions(graph, targetNode);
 
   const sections = useMemo(
@@ -86,13 +87,14 @@ export function DataSourcePickerModal({
       }
       onClose={onClose}
       footer={footer}
+      initialFocusRef={searchRef}
     >
       <div className={styles.search}>
         <SearchInput
+          ref={searchRef}
           label="Search data elements"
           value={query}
           onChange={setQuery}
-          autoFocus
         />
       </div>
 

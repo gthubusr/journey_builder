@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { isAbortError } from "@/lib/http/errors";
 
 /** The three states of any async operation, as a discriminated union. */
 export type AsyncState<T> =
@@ -38,9 +37,9 @@ export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>) {
 
     load(controller.signal).then(
       (data) => settle({ status: "success", data }),
-      (error: unknown) => {
-        if (!isAbortError(error)) settle({ status: "error", error });
-      },
+      // If we aborted (unmount / new request), settle() ignores it; any other
+      // error, including a timeout, becomes the error state.
+      (error: unknown) => settle({ status: "error", error }),
     );
 
     return () => controller.abort();
