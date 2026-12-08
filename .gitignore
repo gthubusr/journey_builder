@@ -5,3 +5,11 @@ dist-ssr
 .env
 .DS_Store
 coverage
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Editors
+.idea
+.vscode/*
+!.vscode/extensions.json
